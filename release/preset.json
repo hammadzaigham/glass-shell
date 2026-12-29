@@ -1,6 +1,6 @@
 ﻿{
     "name":  "Glass Shell Suite",
-    "version":  "2.0.0",
+    "version":  "1.0.0",
     "description":  "Unified Windows 11 taskbar weather \u0026 media widgets, compact Start/Search glass motion, auto-hide tuning, and matching WinUI/Glass styler configs.",
     "customMods":  [
                        "glass-shell"

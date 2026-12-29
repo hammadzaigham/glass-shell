@@ -2,7 +2,7 @@
 // @id              glass-shell
 // @name            Glass Shell
 // @description     Unified Windows 11 taskbar weather & media widgets, cursor auto-hide, and compact Start/Search glass motion.
-// @version         2.0.0
+// @version         1.0.0
 // @author          Custom
 // @include         explorer.exe
 // @include         StartMenuExperienceHost.exe

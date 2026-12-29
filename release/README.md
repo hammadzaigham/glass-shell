@@ -1,11 +1,11 @@
-# Glass Shell Suite (v2.0.0)
+# Glass Shell Suite (v1.0.0)
 
 A lightweight, native Windows 11 shell customization bundle built on [Windhawk](https://windhawk.net/).
 No floating replacement docks or fake Start menus — everything modifies Windows' own UI natively with **0% idle CPU**.
 
 ## Highlights
 
-- **Unified `glass-shell.wh.cpp` (`v2.0.0`)** targeting `explorer.exe`, `StartMenuExperienceHost.exe`, and `SearchHost.exe`:
+- **Unified `glass-shell.wh.cpp` (`v1.0.0`)** targeting `explorer.exe`, `StartMenuExperienceHost.exe`, and `SearchHost.exe`:
   - **Taskbar Weather:** Minimal single-stroke rounded weather icons (`#E6E8ED`, `1.4px` weight, pure crescent moon on clear nights, Cloud Moon for partly cloudy nights), crisp 2-row popup header (`5°C` / `Clear` + `36px` icon / `H: L:`), compact 3-column metrics row (`Feels like` | `Humidity` | `Wind`), and smart dual-mode bottom strip (hourly icons & temps when dry, blue rain probability bars when rain is forecast).
   - **Taskbar Media:** Event-driven SMTC integration with headerless popup (session switcher pills right at the top when 2+ players exist), solid filled Play/Pause/Previous/Next icons inside a neutral frosted glass circle, matching rounded-square placeholder art for private browser sessions, clean underscore-to-space filename wrapping, fixed-height SPSC live output visualizer (freezes dimmed on pause without shifting extra bars), seeking (including paused sync), Shuffle/Repeat (disabled states stay muted gray), and stays visible when stopped (`hideMediaWhenIdle: false`).
   - **Micro-Interactions:** GPU-composited fade + scale icon morphs (Play ↔ Pause, weather icons), gentle track/session settle transitions, tactile hover/press scaling across controls, and anchor-locked popups with zero post-show drift.

@@ -78,7 +78,7 @@ if ($selectedMods -contains 'glass-shell') {
       $ok.SetValue('Disabled', 1, [Microsoft.Win32.RegistryValueKind]::DWord)
       $ok.SetValue('SettingsChangeTime', [int][DateTimeOffset]::UtcNow.ToUnixTimeSeconds(), [Microsoft.Win32.RegistryValueKind]::DWord)
       $ok.Close()
-      Write-Host "Disabled legacy mod '$oldMod' (merged into glass-shell 2.0.0)." -ForegroundColor Yellow
+      Write-Host "Disabled legacy mod '$oldMod' (merged into glass-shell 1.0.0)." -ForegroundColor Yellow
     }
   }
 }
@@ -134,4 +134,4 @@ if ($missing.Count -gt 0) {
 }
 
 Write-Host ""
-Write-Host "Done! If you updated glass-shell.wh.cpp source, open Windhawk and click Compile/Save on 'Glass Shell' once so Windhawk builds v2.0.0." -ForegroundColor Cyan
+Write-Host "Done! If you updated glass-shell.wh.cpp source, open Windhawk and click Compile/Save on 'Glass Shell' once so Windhawk builds v1.0.0." -ForegroundColor Cyan

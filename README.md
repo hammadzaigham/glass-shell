@@ -7,7 +7,7 @@
 Built on [Windhawk](https://windhawk.net/) with zero floating overlay docks, zero replacement shells, and **0% idle CPU**.
 
 ![Windows 11](https://img.shields.io/badge/Windows-11-0078D4?style=flat-square&logo=windows11&logoColor=white)
-![Windhawk](https://img.shields.io/badge/Windhawk-2.0.0-141418?style=flat-square)
+![Windhawk](https://img.shields.io/badge/Windhawk-1.0.0-141418?style=flat-square)
 ![C++23](https://img.shields.io/badge/C%2B%2B23-WinRT%20%2F%20XAML-4A4A52?style=flat-square)
 ![Idle CPU](https://img.shields.io/badge/Idle%20CPU-0%25-2E8B57?style=flat-square)
 
@@ -136,7 +136,7 @@ Every run of `install.ps1` creates a timestamped backup under `release/backups/<
 
 | Path | Description |
 | :--- | :--- |
-| [`glass-shell.wh.cpp`](glass-shell.wh.cpp) | Unified v2.0.0 Windhawk mod (`explorer.exe`, `StartMenuExperienceHost.exe`, `SearchHost.exe`) |
+| [`glass-shell.wh.cpp`](glass-shell.wh.cpp) | Unified v1.0.0 Windhawk mod (`explorer.exe`, `StartMenuExperienceHost.exe`, `SearchHost.exe`) |
 | [`configs/`](configs/) | Exported JSON settings for `glass-shell` and companion Windhawk mods |
 | [`release/`](release/) | Ready-to-install bundle (`install.ps1`, `restore.ps1`, `preset.json`, `configs/`, `mods/`) |
 | [`assets/`](assets/) | Live showcase screenshots used in this README |
