@@ -474,6 +474,7 @@ BOOL(WINAPI* PermitAutoHide_Original)(void*) = nullptr;
 [[clang::no_destroy]] Border g_weatherIcon{nullptr};
 int g_weatherIconKey = -999;
 [[clang::no_destroy]] TextBlock g_weatherText{nullptr};
+[[clang::no_destroy]] TextBlock g_weatherSubtext{nullptr};
 struct RainBar {
     StackPanel slot{nullptr};
     ColumnDefinition col{nullptr};
@@ -2437,23 +2438,29 @@ void ApplySnapshotsToUi() {
                 bool animate = g_weatherIconKey != -1 && g_weatherIconKey != -999;
                 g_weatherIcon.Child(BuildWeatherIcon(weather.valid ? weather.code : 3,
                                                      weather.valid ? weather.isDay : true,
-                                                     16.0, L"#E6E8ED", 1.45));
+                                                     18.0, L"#E6E8ED", 1.45));
                 g_weatherIconKey = iconKey;
-                if (animate) AnimateIconSwap(g_weatherIcon, 16.0f, 0.80f, 180);
+                if (animate) AnimateIconSwap(g_weatherIcon, 18.0f, 0.80f, 180);
             }
             if (weather.valid) {
                 wchar_t tempStr[32]{};
                 swprintf_s(tempStr, L"%d%s", static_cast<int>(std::lround(weather.temp)),
                            weather.imperial ? L"\u00B0F" : L"\u00B0C");
-                std::wstring label = tempStr;
+                g_weatherText.Text(tempStr);
                 std::wstring loc = !cfg.locationLabel.empty() ? cfg.locationLabel
                                                               : weather.location;
-                if (cfg.showLocation && !loc.empty()) {
-                    label += L" \u2022 " + loc;
+                bool showLoc = cfg.showLocation && !loc.empty();
+                if (g_weatherSubtext) {
+                    g_weatherSubtext.Text(showLoc ? loc : L"");
+                    g_weatherSubtext.Visibility(showLoc ? Visibility::Visible
+                                                        : Visibility::Collapsed);
                 }
-                g_weatherText.Text(label);
             } else {
                 g_weatherText.Text(weather.failed ? L"--\u00B0" : L"...\u00B0");
+                if (g_weatherSubtext) {
+                    g_weatherSubtext.Text(L"");
+                    g_weatherSubtext.Visibility(Visibility::Collapsed);
+                }
             }
             Automation::AutomationProperties::SetName(g_weatherButton, weather.tooltip);
         } else {
@@ -3225,28 +3232,31 @@ void BuildAndInjectWidget(Panel const& rootGrid) {
     root.Margin(Thickness{cfg.leftMargin, 0.0, 0.0, 0.0});
     Canvas::SetZIndex(root, 10);
 
-    // Weather pill
+    // Weather pill (2-line hierarchy matching the media pill caption)
     StackPanel weatherContent;
     weatherContent.Orientation(Orientation::Horizontal);
-    weatherContent.Spacing(5.0);
+    weatherContent.Spacing(7.0);
     weatherContent.VerticalAlignment(VerticalAlignment::Center);
 
     Border weatherIcon;
-    weatherIcon.Width(16.0);
-    weatherIcon.Height(16.0);
+    weatherIcon.Width(18.0);
+    weatherIcon.Height(18.0);
     weatherIcon.VerticalAlignment(VerticalAlignment::Center);
-    weatherIcon.Child(BuildWeatherIcon(3, true, 16.0, L"#E6E8ED", 1.45));
+    weatherIcon.Child(BuildWeatherIcon(3, true, 18.0, L"#E6E8ED", 1.45));
 
-    TextBlock weatherText;
-    weatherText.FontFamily(FontFamily(L"Segoe UI Variable Text, Segoe UI"));
-    weatherText.FontSize(12.5);
-    weatherText.FontWeight(winrt::Windows::UI::Text::FontWeights::SemiBold());
-    weatherText.Foreground(MakeBrush(0xF0, 0xED, 0xED, 0xEF));
-    weatherText.VerticalAlignment(VerticalAlignment::Center);
-    weatherText.Text(L"...\u00B0");
+    StackPanel weatherCaption;
+    weatherCaption.VerticalAlignment(VerticalAlignment::Center);
+    TextBlock weatherText = WidgetText(L"...\u00B0", 12, true);
+    weatherText.LineHeight(14);
+    TextBlock weatherSubtext = WidgetText(L"", 10.5);
+    weatherSubtext.MaxWidth(160.0);
+    weatherSubtext.LineHeight(13);
+    weatherSubtext.Visibility(Visibility::Collapsed);
+    weatherCaption.Children().Append(weatherText);
+    weatherCaption.Children().Append(weatherSubtext);
 
     weatherContent.Children().Append(weatherIcon);
-    weatherContent.Children().Append(weatherText);
+    weatherContent.Children().Append(weatherCaption);
     weatherContent.Margin(Thickness{10, 0, 10, 0});
 
     Border weatherHoverBg = MakeWindowsTaskbarHoverLayer();
@@ -3495,6 +3505,7 @@ void BuildAndInjectWidget(Panel const& rootGrid) {
     g_weatherIcon = weatherIcon;
     g_weatherIconKey = -1;
     g_weatherText = weatherText;
+    g_weatherSubtext = weatherSubtext;
     g_card = std::move(card);
     g_mediaBorder = mediaBorder;
     g_mediaHost = mediaHost;
@@ -3594,6 +3605,7 @@ void RemoveWidgetOnUiThread() {
     g_outputMeterCanvas = nullptr;
     g_switcherScroll = nullptr;
     g_weatherText = nullptr;
+    g_weatherSubtext = nullptr;
     g_weatherIcon = nullptr;
     g_weatherIconKey = -999;
     g_weatherHost = nullptr;
