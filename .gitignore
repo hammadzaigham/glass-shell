@@ -1,0 +1,11 @@
+backups/
+release/backups/
+*.dll
+*.pdb
+*.whl
+*.o
+*.obj
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

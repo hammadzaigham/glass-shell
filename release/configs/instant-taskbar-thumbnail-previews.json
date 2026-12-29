@@ -1,0 +1,9 @@
+{
+  "delayMs": 1,
+  "closeDelayMs": 80,
+  "thumbnailRemovalDelayMs": 200,
+  "closeOnOutsideClick": 0,
+  "closeOnStartButtonHover": 0,
+  "aimTowardPreviews": 1,
+  "aimAnchorHeightPercent": 100
+}

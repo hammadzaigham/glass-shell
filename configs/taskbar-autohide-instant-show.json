@@ -1,0 +1,12 @@
+{
+  "animationType": "slide",
+  "showSpeedup": 100,
+  "hideSpeedup": 100,
+  "showDuration": 150,
+  "hideDuration": 150,
+  "frameRate": 120,
+  "unhideDelay": 1,
+  "hideDelay": 150,
+  "oldTaskbarOnWin11": 0,
+  "edgeDetection": 0
+}

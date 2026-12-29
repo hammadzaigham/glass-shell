@@ -1,0 +1,9 @@
+{
+  "showSpeedup": 260,
+  "hideSpeedup": 260,
+  "showEasing": "easeOutQuint",
+  "hideEasing": "easeOutCubic",
+  "vsync": 1,
+  "frameRate": 120,
+  "oldTaskbarOnWin11": 0
+}
