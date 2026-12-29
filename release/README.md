@@ -1,7 +1,7 @@
 # Glass Shell Suite (v1.0.0)
 
 A lightweight, native Windows 11 shell customization bundle built on [Windhawk](https://windhawk.net/).
-No floating replacement docks or fake Start menus — everything modifies Windows' own UI natively with **0% idle CPU**.
+No floating replacement docks or fake Start menus. Everything modifies Windows' own UI natively with **0% idle CPU**.
 
 ## Highlights
 

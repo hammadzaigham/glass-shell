@@ -26,21 +26,21 @@ Built on [Windhawk](https://windhawk.net/) with zero floating overlay docks, zer
     <td align="center" width="50%">
       <img src="assets/weather-popup.png" alt="Glass Shell weather popup over wallpaper" width="330">
       <br>
-      <sub><b>Weather Popup</b> — Minimal single-stroke icons, 2-row header, 3-column metrics, and dual-mode hourly / rain strip over live frosted glass.</sub>
+      <sub><b>Weather Popup:</b> Minimal single-stroke icons, 2-row header, 3-column metrics, and dual-mode hourly / rain strip over live frosted glass.</sub>
     </td>
     <td align="center" width="50%">
       <img src="assets/media-popup.png" alt="Glass Shell media popup with custom artwork and metadata" width="360">
       <br>
       <img src="assets/media-pill.png" alt="Glass Shell inline taskbar media pill" width="190">
       <br>
-      <sub><b>Media Popup &amp; Taskbar Pill</b> — Headerless SMTC controls with album artwork, title/artist/album metadata, multi-session switcher pills, solid filled transport icons, and fixed-height visualizer.</sub>
+      <sub><b>Media Popup &amp; Taskbar Pill:</b> Headerless SMTC controls with album artwork, title/artist/album metadata, multi-session switcher pills, solid filled transport icons, and fixed-height visualizer.</sub>
     </td>
   </tr>
   <tr>
     <td colspan="2" align="center">
       <img src="assets/search-results.png" alt="Glass Shell search results panel with frosted liquid glass" width="740">
       <br>
-      <sub><b>Search &amp; Preview</b> — Borderless Liquid Glass panel with neutral selection tokens (zero harsh blue), crisp preview pane spacing, and click-through <code>SetWindowRgn</code> dismissal.</sub>
+      <sub><b>Search &amp; Preview:</b> Borderless Liquid Glass panel with neutral selection tokens (zero harsh blue), crisp preview pane spacing, and click-through <code>SetWindowRgn</code> dismissal.</sub>
     </td>
   </tr>
 </table>
@@ -51,39 +51,39 @@ Built on [Windhawk](https://windhawk.net/) with zero floating overlay docks, zer
 
 Most Windows 11 shell customizations run a separate Electron/WPF overlay that fights Explorer focus, adds idle CPU wakeups, and breaks on alt-tab. **Glass Shell modifies Windows' own WinRT XAML visual trees in place** inside a single unified Windhawk mod (`glass-shell.wh.cpp`) with clean `Wh_ModUninit()` restoration.
 
-- **Single unified mod** — Replaces separate weather, media, cursor-hide, and Start/Search motion scripts with one conflict-free binary (`explorer.exe`, `StartMenuExperienceHost.exe`, `SearchHost.exe`).
-- **Event-driven architecture** — Subscribes directly to Windows SMTC events and refreshes weather on a configurable low-frequency timer (`15–120 min`). No busy polling loops.
-- **Zero Taskbar Styler conflict** — Injects directly into `Taskbar.TaskbarFrame > Grid#RootGrid` without fighting `InitializeXamlDiagnosticsEx`.
-- **Clean unloading** — Removes injected elements, restores stock animations, clears `SetWindowRgn` hit-test regions, and revokes event tokens cleanly.
+- **Single unified mod:** Replaces separate weather, media, cursor-hide, and Start/Search motion scripts with one conflict-free binary (`explorer.exe`, `StartMenuExperienceHost.exe`, `SearchHost.exe`).
+- **Event-driven architecture:** Subscribes directly to Windows SMTC events and refreshes weather on a configurable low-frequency timer (`15–120 min`). No busy polling loops.
+- **Zero Taskbar Styler conflict:** Injects directly into `Taskbar.TaskbarFrame > Grid#RootGrid` without fighting `InitializeXamlDiagnosticsEx`.
+- **Clean unloading:** Removes injected elements, restores stock animations, clears `SetWindowRgn` hit-test regions, and revokes event tokens cleanly.
 
 ---
 
 ## Features
 
 ### Taskbar Weather
-- **Cohesive minimal icon set** — Custom `24×24` single-stroke rounded `<Path>` icons (`#E6E8ED`, `1.4px` visual weight, no stars/gradients/glow). Uses a pure crescent moon for clear skies (`WMO 0`), Cloud Moon for partly cloudy nights (`WMO 1–2`), plus sun, cloud sun, cloud, fog, drizzle, sleet, rain, showers, snow, and storm variants.
-- **Focused hierarchy** — Crisp 2-row header (`5°C` / `Clear` aligned against a `36px` icon and `H: L:`) over a single compact 3-column metrics row (`Feels like` | `Humidity` | `Wind`).
-- **Dual-mode bottom strip** — Shows hourly temperatures and condition icons (`Dry through 3AM`) when dry instead of wasted `0%` bars; automatically switches to blue rain probability bars whenever precipitation is in the forecast.
-- **Live customization** — Metric or imperial, manual coordinates or one-time auto-detect, custom hour count (`4–8`), `12h` / `24h` / locale time formatting, and per-tile visibility toggles.
+- **Cohesive minimal icon set:** Custom `24×24` single-stroke rounded `<Path>` icons (`#E6E8ED`, `1.4px` visual weight, no stars/gradients/glow). Uses a pure crescent moon for clear skies (`WMO 0`), Cloud Moon for partly cloudy nights (`WMO 1–2`), plus sun, cloud sun, cloud, fog, drizzle, sleet, rain, showers, snow, and storm variants.
+- **Focused hierarchy:** Crisp 2-row header (`5°C` / `Clear` aligned against a `36px` icon and `H: L:`) over a single compact 3-column metrics row (`Feels like` | `Humidity` | `Wind`).
+- **Dual-mode bottom strip:** Shows hourly temperatures and condition icons (`Dry through 3AM`) when dry instead of wasted `0%` bars; automatically switches to blue rain probability bars whenever precipitation is in the forecast.
+- **Live customization:** Metric or imperial, manual coordinates or one-time auto-detect, custom hour count (`4–8`), `12h` / `24h` / locale time formatting, and per-tile visibility toggles.
 
 ### Taskbar Media (SMTC)
-- **Headerless layout** — Drops redundant `Now playing` titles and status badges. Shows session switcher pills directly at the top when 2+ players are active, or displays the muted app name under the title when single-session artist metadata is missing.
-- **Solid transport icons** — Optically centered solid filled Play, Pause, Previous, and Next `<Path>` geometry inside a neutral frosted glass circle (`Button#GlassPlayback`), with disabled Shuffle/Repeat states kept muted gray.
-- **Privacy-friendly placeholders** — Replaces harsh white incognito thumbnails (`A site is playing media`) with a matching dark rounded-square globe icon.
-- **SPSC live audio visualizer** — Fixed-height GPU-composited bar or waveform meter gated by a single-producer/single-consumer sequence counter so pause, redraws, and session switches never shift extra bars. Holds the last played waveform frozen & dimmed when paused.
-- **Thoughtful details** — Paused-sync seek bar, clean underscore-to-space wrapping for untagged local filenames, scroll-wheel track skip or volume, optional `hideMediaWhenIdle` (defaults to keeping stopped sessions visible), and instant click-to-switch popups.
+- **Headerless layout:** Drops redundant `Now playing` titles and status badges. Shows session switcher pills directly at the top when 2+ players are active, or displays the muted app name under the title when single-session artist metadata is missing.
+- **Solid transport icons:** Optically centered solid filled Play, Pause, Previous, and Next `<Path>` geometry inside a neutral frosted glass circle (`Button#GlassPlayback`), with disabled Shuffle/Repeat states kept muted gray.
+- **Privacy-friendly placeholders:** Replaces harsh white incognito thumbnails (`A site is playing media`) with a matching dark rounded-square globe icon.
+- **SPSC live audio visualizer:** Fixed-height GPU-composited bar or waveform meter gated by a single-producer/single-consumer sequence counter so pause, redraws, and session switches never shift extra bars. Holds the last played waveform frozen & dimmed when paused.
+- **Thoughtful details:** Paused-sync seek bar, clean underscore-to-space wrapping for untagged local filenames, scroll-wheel track skip or volume, optional `hideMediaWhenIdle` (defaults to keeping stopped sessions visible), and instant click-to-switch popups.
 
 ### Start Menu & Search Motion
-- **No vertical slide** — Neutralizes Windows 11's `StartMenu.dll` `AnimationProvider` root/per-element translation animations and `SearchUx.UI.dll`'s `IUIElement9::Translation` animations cleanly at the source.
-- **Apple Spotlight or Raycast motion** — Choose between `fade` (smooth `160ms` ease-out + critically damped spring scale) or `instant` (zero latency) directly in Windhawk Settings.
-- **Continuous Start → Search handoff** — Opens `SearchHost` immediately opaque with no double fade-in blink, and fades out cleanly in place on dismiss (`90ms`).
-- **Exact hit-test dismissal** — Clamps `SearchHost`'s Win32 `CoreWindow` region via `SetWindowRgn` to the visible rounded card so clicks in transparent margins pass through and dismiss immediately.
-- **Compact empty search** — Optionally hides recent items on empty search without deleting Windows search history.
+- **No vertical slide:** Neutralizes Windows 11's `StartMenu.dll` `AnimationProvider` root/per-element translation animations and `SearchUx.UI.dll`'s `IUIElement9::Translation` animations cleanly at the source.
+- **Apple Spotlight or Raycast motion:** Choose between `fade` (smooth `160ms` ease-out + critically damped spring scale) or `instant` (zero latency) directly in Windhawk Settings.
+- **Continuous Start → Search handoff:** Opens `SearchHost` immediately opaque with no double fade-in blink, and fades out cleanly in place on dismiss (`90ms`).
+- **Exact hit-test dismissal:** Clamps `SearchHost`'s Win32 `CoreWindow` region via `SetWindowRgn` to the visible rounded card so clicks in transparent margins pass through and dismiss immediately.
+- **Compact empty search:** Optionally hides recent items on empty search without deleting Windows search history.
 
 ### Micro-Interactions & OLED Care
-- **GPU-composited feel** — Smooth Play ↔ Pause and weather icon morphs, gentle opacity + upward settle on track/session switches, tactile hover/press scaling across every control and chip, and anchor-locked popups with zero post-show drift.
-- **Fail-safe cursor auto-hide** — Hides system cursors after an idle timeout using a lightweight background check with zero hook overhead while visible.
-- **Auto-hide taskbar protection** — Keeps an auto-hidden taskbar hidden during Start/Search focus handoffs (moving the pointer to the bottom edge still reveals it immediately).
+- **GPU-composited feel:** Smooth Play ↔ Pause and weather icon morphs, gentle opacity + upward settle on track/session switches, tactile hover/press scaling across every control and chip, and anchor-locked popups with zero post-show drift.
+- **Fail-safe cursor auto-hide:** Hides system cursors after an idle timeout using a lightweight background check with zero hook overhead while visible.
+- **Auto-hide taskbar protection:** Keeps an auto-hidden taskbar hidden during Start/Search focus handoffs (moving the pointer to the bottom edge still reveals it immediately).
 
 ---
 
